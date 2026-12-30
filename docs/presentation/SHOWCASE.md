@@ -15,7 +15,6 @@ Download: [PowerPoint](hitechcloud-whmcs-cloud-server-en.pptx) · [PDF](hitechcl
 | A paid cloud server waits until staff order it in another portal | CreateAccount places the order and pays it from your credit |
 | A failed payment can turn into a second order | A retry pays the same invoice and never orders twice |
 | Customers open a ticket to restart a virtual machine | Power, console, rescue and rebuild sit on the service page |
-| Unpaid servers keep running until someone stops them | Suspending the service can switch the machine off, unsuspend restores it |
 
 ## What the WHMCS module does
 

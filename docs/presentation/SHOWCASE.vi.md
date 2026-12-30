@@ -15,7 +15,6 @@ Tải về: [PowerPoint](hitechcloud-whmcs-cloud-server-vi.pptx) · [PDF](hitech
 | Khách trả tiền xong vẫn phải chờ nhân viên đặt máy ở cổng khác | CreateAccount tự đặt đơn và trả bằng số dư của bạn |
 | Thanh toán lỗi dễ thành đặt trùng đơn | Chạy lại chỉ trả đúng hoá đơn đó, không đặt đơn thứ hai |
 | Khách phải gửi ticket để khởi động lại máy ảo | Nguồn, console, cứu hộ, cài lại máy nằm ngay ở trang dịch vụ |
-| Máy chưa trả tiền vẫn chạy đến khi có người tắt | Tạm ngưng có thể tắt luôn máy, mở lại thì bật lên |
 
 ## Module WHMCS làm được gì
 
@@ -53,7 +52,7 @@ unzip hitechcloud-whmcs-cloud-server-<version>.zip \
 #   password: your API token
 ```
 
-## Kiểm những điều này trước khi bán
+## Cần kiểm tra trước khi bán
 
 - **Bắt buộc có addon lõi.** Module không chạy nếu thiếu hitechcloud-whmcs-core: WHMCS 8.x, PHP 8.1 đến 8.4
 - **Terminate là yêu cầu huỷ.** Yêu cầu huỷ cuối kỳ hoặc ngay; module báo là đã gửi yêu cầu, không báo là đã xoá xong

@@ -28,7 +28,7 @@ WHMCS provisioning module `hitechcloud_cloudserver` for resellers of HiTechCloud
 | Client area | Service details from the API (secrets never shown) and the actions below |
 | Admin | Service tab: upstream ID (type an ID to link an existing upstream service), status, next due, order / invoice, notes. Buttons: "Sync from HiTechCloud" and every action below that needs no input (actions with input are in the client area) |
 
-Single sign-on: the "Login to panel" button opens the VM console URL returned by the API.
+Single sign-on: the "Open console" button opens the VM console URL returned by the API.
 
 ## Service actions
 
