@@ -1,11 +1,18 @@
-# HiTechCloud Máy chủ đám mây (Cloud VPS, Cloud Server, VM, OpenClaw) cho WHMCS
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Cloud Server cho WHMCS: Cloud Server của HiTechCloud thành sản phẩm WHMCS: đặt đơn, gia hạn, khách tự quản lý"></p>
 
-[English](README.md)
+# HiTechCloud Cloud Server cho WHMCS
 
-Module cấp phát WHMCS `hitechcloud_cloudserver`: bán lại dịch vụ **Máy chủ đám mây (Cloud VPS, Cloud Server, VM, OpenClaw)** của HiTechCloud qua User API
-công khai của my.hitechcloud.vn. Cần addon lõi
-[hitechcloud-whmcs-core](https://github.com/hitechcloudvn/hitechcloud-whmcs-core) (giữ thông tin đăng nhập, HTTP client dùng SDK
-PHP chính thức, nhập sản phẩm và đồng bộ hằng ngày).
+[English](README.md) · **Tiếng Việt**
+
+Module cấp phát WHMCS `hitechcloud_cloudserver` dành cho đại lý HiTechCloud. Module bán Cloud VPS, Cloud Server, VM và OpenClaw, và gọi User API công khai của [my.hitechcloud.vn](https://my.hitechcloud.vn) để đặt, gia hạn, tạm ngưng và huỷ từng dịch vụ. Cần addon lõi [hitechcloud-whmcs-core](https://github.com/hitechcloudvn/hitechcloud-whmcs-core) để giữ thông tin đăng nhập, nhập sản phẩm và đồng bộ hằng ngày.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-whmcs-cloud-server-vi.pptx), [PDF](docs/presentation/hitechcloud-whmcs-cloud-server-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Module WHMCS làm được gì: Đặt đơn khi khách trả tiền; Nguồn và console; Cài lại và cứu hộ; Gia hạn và nâng cấp; Tạm ngưng kèm tắt máy; Tab quản trị"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Khách trả tiền → Module đặt đơn → Trả hoá đơn → Bàn giao máy chủ"></p>
 
 ## Ánh xạ hàm
 
@@ -23,8 +30,6 @@ PHP chính thức, nhập sản phẩm và đồng bộ hằng ngày).
 
 Đăng nhập một lần: nút "Login to panel" mở URL console VM do API trả về.
 
-
-
 ## Thao tác dịch vụ
 
 Thao tác chỉ hiện khi `GET /service/{id}/methods` của dịch vụ đó có route tương ứng, nên khách
@@ -32,11 +37,11 @@ không thấy nút mà dịch vụ upstream không làm được.
 
 | Khoá | Thao tác | Ai dùng | Route upstream |
 |---|---|---|---|
-| `start` | Bật máy | khách + quản trị | `POST /service/@id/vms/@vmid/start` or `POST /service/@id/htcpve/power` or `POST /service/@id/htcvz/power` or `POST /service/@id/fibacloud/power` |
-| `stop` | Tắt máy (cưỡng bức) | khách + quản trị | `POST /service/@id/vms/@vmid/stop` or `POST /service/@id/htcpve/power` or `POST /service/@id/htcvz/power` or `POST /service/@id/fibacloud/power` |
-| `shutdown` | Tắt máy an toàn | khách + quản trị | `POST /service/@id/vms/@vmid/shutdown` or `POST /service/@id/htcpve/power` or `POST /service/@id/htcvz/power` or `POST /service/@id/fibacloud/power` |
-| `reboot` | Khởi động lại | khách + quản trị | `POST /service/@id/vms/@vmid/reboot` or `POST /service/@id/htcpve/power` or `POST /service/@id/htcvz/power` or `POST /service/@id/fibacloud/power` |
-| `reset` | Reset cứng | khách + quản trị | `POST /service/@id/vms/@vmid/reset` or `POST /service/@id/htcpve/power` or `POST /service/@id/htcvz/power` or `POST /service/@id/fibacloud/power` |
+| `start` | Bật máy | khách + quản trị | `POST /service/@id/vms/@vmid/start` hoặc `POST /service/@id/htcpve/power` hoặc `POST /service/@id/htcvz/power` hoặc `POST /service/@id/fibacloud/power` |
+| `stop` | Tắt máy (cưỡng bức) | khách + quản trị | `POST /service/@id/vms/@vmid/stop` hoặc `POST /service/@id/htcpve/power` hoặc `POST /service/@id/htcvz/power` hoặc `POST /service/@id/fibacloud/power` |
+| `shutdown` | Tắt máy an toàn | khách + quản trị | `POST /service/@id/vms/@vmid/shutdown` hoặc `POST /service/@id/htcpve/power` hoặc `POST /service/@id/htcvz/power` hoặc `POST /service/@id/fibacloud/power` |
+| `reboot` | Khởi động lại | khách + quản trị | `POST /service/@id/vms/@vmid/reboot` hoặc `POST /service/@id/htcpve/power` hoặc `POST /service/@id/htcvz/power` hoặc `POST /service/@id/fibacloud/power` |
+| `reset` | Reset cứng | khách + quản trị | `POST /service/@id/vms/@vmid/reset` hoặc `POST /service/@id/htcpve/power` hoặc `POST /service/@id/htcvz/power` hoặc `POST /service/@id/fibacloud/power` |
 | `resetpwd` | Đặt lại mật khẩu root | khách + quản trị | `POST /service/@id/vms/@vmid/resetpwd` |
 | `rebuild` | Cài lại hệ điều hành | khách + quản trị | `POST /service/@id/vms/@vmid/rebuild` |
 | `console` | Mở console | khách + quản trị | `GET /service/@id/vms/@vmid/console` |
@@ -82,3 +87,7 @@ install --working-dir=core`, rồi chạy `core/modules/addons/hitechcloud/vendo
 ## Giấy phép
 
 MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
