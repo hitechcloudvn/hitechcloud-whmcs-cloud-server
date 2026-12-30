@@ -28,7 +28,7 @@ Module cấp phát WHMCS `hitechcloud_cloudserver` dành cho đại lý HiTechCl
 | Trang khách | Thông tin dịch vụ từ API (không hiển thị bí mật) và các thao tác bên dưới |
 | Quản trị | Tab dịch vụ: mã upstream (gõ mã để liên kết dịch vụ upstream có sẵn), trạng thái, ngày hết hạn, đơn / hoá đơn, ghi chú. Nút: "Sync from HiTechCloud" và mọi thao tác bên dưới không cần nhập liệu (thao tác cần nhập liệu nằm ở trang khách) |
 
-Đăng nhập một lần: nút "Login to panel" mở URL console VM do API trả về.
+Đăng nhập một lần: nút "Open console" mở URL console VM do API trả về.
 
 ## Thao tác dịch vụ
 
